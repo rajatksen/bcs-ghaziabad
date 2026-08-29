@@ -1,0 +1,54 @@
+{% extends 'core/base.html' %}{% load static bcs_i18n %}{% block content %}
+<section class="page-hero contact-hero"><div class="container"><span class="section-kicker light">CONTACT BCS</span><h1>{{ 'Connect with the Bengalee Cultural Society'|tr:lang }}</h1><p>{% if lang == 'bn' %}অনুষ্ঠান, মন্দির, দুর্গাপূজা ও সম্প্রদায়ের তথ্যের জন্য আমাদের সঙ্গে যোগাযোগ করুন।{% elif lang == 'hi' %}कार्यक्रम, मंदिर, दुर्गा पूजा और समुदाय की जानकारी के लिए हमसे संपर्क करें।{% else %}For programmes, temple enquiries, Durga Pujo participation and community information.{% endif %}</p></div></section>
+<section class="content-section contact-section"><div class="container contact-layout">
+  <div class="contact-calendar-panel">
+    <div class="contact-calendar-head calendar-nav-head">
+      <div><span class="section-kicker">BCS CALENDAR</span><h2>{% if lang == 'bn' %}বার্ষিক ক্যালেন্ডার{% elif lang == 'hi' %}वार्षिक कैलेंडर{% else %}Annual Calendar{% endif %}</h2></div>
+      <div class="calendar-controls" aria-label="Calendar navigation"><button type="button" class="calendar-arrow" id="calendar-prev" aria-label="Previous month">‹</button><span id="calendar-counter">{{ calendar_current_index|add:1 }} / 12</span><button type="button" class="calendar-arrow" id="calendar-next" aria-label="Next month">›</button></div>
+    </div>
+    <div class="contact-calendar-frame monthly-calendar-frame">
+      {% with months='baishakh,joishtha,ashar,srabon,bhadro,ashwin,kartik,agrahayan,poush,magh,falgun,chaitra'|cut:' ' %}{% endwith %}
+      <div class="calendar-month-stage">
+        {% for month in calendar_months %}
+          <figure class="calendar-month-slide{% if forloop.counter0 == calendar_current_index %} is-active{% endif %}" data-index="{{ forloop.counter0 }}" data-label="{{ month.label }}" data-start="{{ month.start }}" data-end="{{ month.end }}">
+            <img src="{% static month.image %}" alt="{{ month.label }} - BCS annual calendar 2026" loading="{% if forloop.first %}eager{% else %}lazy{% endif %}">
+            <figcaption>{{ month.label }}</figcaption>
+          </figure>
+        {% endfor %}
+      </div>
+    </div>
+  </div>
+  <form class="contact-form contact-form-card" method="post">
+    {% csrf_token %}
+    <div class="contact-form-intro"><span class="section-kicker">STAY CONNECTED</span><h2>{{ 'Be part of the BCS family.'|tr:lang }}</h2><p>{% if lang == 'bn' %}যোগাযোগ করুন এবং বেঙ্গলি কালচারাল সোসাইটির সঙ্গে যুক্ত থাকুন।{% elif lang == 'hi' %}हमसे जुड़ें और बेन्गली कल्चरल सोसाइटी परिवार का हिस्सा बनें।{% else %}Connect with us for programmes, temple services and community updates.{% endif %}</p></div>
+    <div class="contact-form-fields">
+      <label>{{ 'Name'|tr:lang }}<input required name="name" maxlength="120" autocomplete="name"></label>
+      <label>{{ 'Email'|tr:lang }}<input required type="email" name="email" autocomplete="email"></label>
+      <label>{{ 'Mobile'|tr:lang }}<input name="phone" autocomplete="tel"></label>
+      <label>{{ 'Subject'|tr:lang }}<input name="subject" maxlength="180"></label>
+      <label>{{ 'Message'|tr:lang }}<textarea required name="message" rows="5"></textarea></label>
+    </div>
+    <button class="btn gold contact-submit" type="submit">{{ 'Send message'|tr:lang }} →</button>
+  </form>
+</div></section>
+<script>
+(function(){
+  const slides=[...document.querySelectorAll('.calendar-month-slide')];
+  if(!slides.length) return;
+  let index={{ calendar_current_index|default:0 }};
+  const counter=document.getElementById('calendar-counter');
+  const prev=document.getElementById('calendar-prev');
+  const next=document.getElementById('calendar-next');
+  function render(){
+    slides.forEach((slide,i)=>slide.classList.toggle('is-active',i===index));
+    counter.textContent=(index+1)+' / '+slides.length;
+    prev.disabled=index===0;
+    next.disabled=index===slides.length-1;
+  }
+  prev.addEventListener('click',()=>{if(index>0){index-=1;render();}});
+  next.addEventListener('click',()=>{if(index<slides.length-1){index+=1;render();}});
+  document.addEventListener('keydown',e=>{if(e.key==='ArrowLeft') prev.click(); if(e.key==='ArrowRight') next.click();});
+  render();
+})();
+</script>
+{% endblock %}

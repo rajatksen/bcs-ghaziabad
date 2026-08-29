@@ -1,0 +1,53 @@
+{% extends 'core/base.html' %}{% load bcs_i18n %}{% block content %}
+<section class="page-hero donate-hero">
+  <div class="container">
+    <span class="section-kicker light">{{ 'Support BCS'|tr:lang }}</span>
+    <h1>{{ 'Help preserve culture for the next generation'|tr:lang }}</h1>
+    <p>{{ 'Your contribution supports the temple, community, Durga Pujo and cultural activities of BCS.'|tr:lang }}</p>
+  </div>
+</section>
+
+<section class="content-section donation-main-section">
+  <div class="container donation-contact-layout donation-primary-layout">
+    <div class="donate-box donation-form-box">
+      <span class="section-kicker">{{ 'A simple, secure donation journey'|tr:lang }}</span>
+      <h2>{{ 'Begin your donation'|tr:lang }}</h2>
+      <p class="donation-lead">{{ 'Enter your name, mobile number, email address and donation amount. You will then be taken to the BCS payment scanner page.'|tr:lang }}</p>
+      <form class="donation-form" method="post" action="{% url 'core:donation_start' %}">
+        {% csrf_token %}
+        <label>{{ 'Name'|tr:lang }}<input required name="name" maxlength="120" autocomplete="name"></label>
+        <label>{{ 'Mobile'|tr:lang }}<input required name="phone" maxlength="30" inputmode="tel" autocomplete="tel"></label>
+        <label>{{ 'Email'|tr:lang }}<input required type="email" name="email" maxlength="180" autocomplete="email"></label>
+        <label>{{ 'Donation amount (INR)'|tr:lang }}<input required type="number" name="amount" min="1" step="1" inputmode="decimal"></label>
+        <button class="btn gold full" type="submit">{{ 'Continue to payment'|tr:lang }} →</button>
+        <small>{{ 'Your details are used to create your donation acknowledgement and email receipt.'|tr:lang }}</small>
+      </form>
+    </div>
+
+    <div class="contact-box donation-contact-box">
+      <span class="section-kicker">CONTACT BCS</span>
+      <h3>{{ 'Contact Us'|tr:lang }}</h3>
+      <div class="contact-table">
+        {% for item in contact_details %}
+          <div class="contact-row">
+            <span class="contact-icon" aria-hidden="true">{{ item.icon }}</span>
+            <div><b>{{ item.label }}</b><p>{{ item.value|linebreaksbr }}</p></div>
+          </div>
+        {% empty %}
+          <div class="contact-row"><div><b>{{ 'Email'|tr:lang }}</b><p>{{ site.email }}</p></div></div>
+        {% endfor %}
+      </div>
+      <a class="btn gold full enquiry-cta" href="{% url 'core:contact' %}">{{ 'Send an enquiry'|tr:lang }} →</a>
+    </div>
+  </div>
+</section>
+
+<section class="donation-thankyou-section" aria-label="BCS donation message">
+  <div class="container donation-thankyou-inner">
+    <span class="donation-legacy-kicker">{{ 'Thank you for supporting BCS'|tr:lang }}</span>
+    <h2>{{ 'Every contribution helps preserve our living heritage'|tr:lang }}</h2>
+    <p>{{ 'A sacred centre of devotion, heritage and community.'|tr:lang }}</p>
+    <div class="donation-thankyou-copy">{{ 'Your support sustains the temple, community, Durga Pujo and cultural activities of BCS for the next generation.'|tr:lang }}</div>
+  </div>
+</section>
+{% endblock %}

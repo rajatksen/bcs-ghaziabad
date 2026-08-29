@@ -1,0 +1,73 @@
+{% load static bcs_i18n %}
+<!doctype html><html lang="{{ lang|default:'en' }}"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Bengalee Cultural Society (Ghaziabad) — preserving Bengalee art, culture, worship, festivals and community traditions since 1957.">
+<meta name="keywords" content="Bengalee Cultural Society Ghaziabad, Durga Puja Ghaziabad, Kali Mandir Ghaziabad, Bengalee culture, Santiniketan, Bengali community Ghaziabad">
+<meta property="og:title" content="{{ page_title|default:'Bengalee Cultural Society (Ghaziabad)' }}"><meta property="og:type" content="website"><meta property="og:image" content="{% static 'core/img/hero-banner.webp' %}">
+<meta name="theme-color" content="#5b0910"><link rel="canonical" href="{{ request.build_absolute_uri }}">
+<title>{{ page_title|default:'Bengalee Cultural Society (Ghaziabad)' }}</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@600;700&family=Noto+Serif+Bengali:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="{% static 'core/css/site.css' %}">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"{{ site.site_name|escapejs }}","url":"{{ request.scheme }}://{{ request.get_host }}/","email":"{{ site.email|escapejs }}","telephone":"{{ site.phone|escapejs }}","sameAs":["{{ site.facebook_url|escapejs }}","{{ site.instagram_url|escapejs }}","{{ site.x_url|escapejs }}"]}</script>
+</head><body>
+<header class="site-header" id="top"><div class="header-topline"></div><div class="container header-main"><a class="brand" href="{% url 'core:home' %}"><div class="brand-seal" aria-hidden="true">BCS</div><div class="brand-text"><div class="brand-title">BENGALEE CULTURAL SOCIETY <span>(GHAZIABAD)</span></div><div class="brand-established">Estd : 1957</div><div class="brand-meta">{{ site.registration }}</div></div></a><div class="header-right"><nav class="main-nav" aria-label="Primary navigation"><a class="home-link" href="{% url 'core:home' %}" {% if request.resolver_match.url_name == 'home' %}aria-current="page"{% endif %}><svg class="home-svg" viewBox="0 0 24 24" aria-hidden="true"><path d="M3.3 10.5 12 3l8.7 7.5"/><path d="M5.2 9.7V21h13.6V9.7M9.1 21v-6h5.8v6"/></svg><span>{{ 'Home'|tr:lang }}</span></a><a data-reset-scroll href="{% url 'core:about' %}" {% if request.resolver_match.url_name == 'about' %}class="active"{% endif %}>{{ 'About Us'|tr:lang }}</a><a data-reset-scroll href="{% url 'core:kali' %}" {% if request.resolver_match.url_name == 'kali' %}class="active"{% endif %}>{{ 'Kali Mandir'|tr:lang }}</a><a data-reset-scroll href="{% url 'core:durga' %}" {% if request.resolver_match.url_name == 'durga' %}class="active"{% endif %}>{{ 'Durga Pujo'|tr:lang }}</a><a data-reset-scroll href="{% url 'core:gallery' %}" {% if request.resolver_match.url_name == 'gallery' %}class="active"{% endif %}>{{ 'Gallery'|tr:lang }}</a><a data-reset-scroll href="{% url 'core:donate' %}" {% if request.resolver_match.url_name == 'donate' %}class="active"{% endif %}>{{ 'Donate'|tr:lang }}</a><a data-reset-scroll href="{% url 'core:contact' %}" {% if request.resolver_match.url_name == 'contact' %}class="active"{% endif %}>{{ 'Contact Us'|tr:lang }}</a></nav><div class="header-tools"><form class="language-switcher" action="{% url 'core:set_language' %}" method="post">{% csrf_token %}<label for="lang-select">{{ 'Language'|tr:lang }}</label><select id="lang-select" name="language" onchange="this.form.submit()"><option value="en" {% if lang == 'en' %}selected{% endif %}>English</option><option value="bn" {% if lang == 'bn' %}selected{% endif %}>বাংলা</option><option value="hi" {% if lang == 'hi' %}selected{% endif %}>हिन्दी</option></select></form></div></div><button class="menu-btn" aria-label="Open menu" onclick="document.body.classList.toggle('menu-open')">☰</button></div></header>
+{% if messages %}<div class="flash-wrap container">{% for message in messages %}<div class="flash {{ message.tags }}">{{ message }}</div>{% endfor %}</div>{% endif %}
+{% block content %}{% endblock %}
+<footer class="site-footer"><div class="container footer-grid"><div class="footer-brand"><div class="footer-title">BENGALEE CULTURAL SOCIETY (GHAZIABAD)</div><div class="footer-estd">Estd : 1957</div><div class="footer-reg">{{ site.registration }}</div><p>Preserving Bengalee art, culture, devotion and heritage in Ghaziabad.</p></div><div class="footer-col"><h4>Explore</h4><a href="{% url 'core:home' %}">{{ 'Home'|tr:lang }}</a><a data-reset-scroll href="{% url 'core:about' %}">{{ 'About Us'|tr:lang }}</a><a data-reset-scroll href="{% url 'core:kali' %}">{{ 'Kali Mandir'|tr:lang }}</a><a data-reset-scroll href="{% url 'core:durga' %}">{{ 'Durga Pujo'|tr:lang }}</a><a href="{% url 'core:journal' %}">BCS Journal</a><a data-reset-scroll href="{% url 'core:donate' %}">{{ 'Donate'|tr:lang }}</a><a data-reset-scroll href="{% url 'core:gallery' %}">Gallery</a></div><div class="footer-col"><h4>Contact</h4><span>{{ site.email }}</span><span>{{ site.phone }}</span><span>{{ site.address }}</span></div><div class="footer-col social"><h4>Follow BCS</h4><div class="social-links" aria-label="BCS social links"><a href="{{ site.facebook_url }}" target="_blank" rel="noopener" aria-label="Facebook"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 8h3V4h-3c-3.1 0-5 1.9-5 5v2H6v4h3v5h4v-5h3.2l.8-4H13V9c0-.7.3-1 1-1z" fill="currentColor"/></svg></a><a href="{{ site.instagram_url }}" target="_blank" rel="noopener" aria-label="Instagram"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="4" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.5" cy="6.7" r="1.1" fill="currentColor"/></svg></a><a href="{{ site.x_url }}" target="_blank" rel="noopener" aria-label="X"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4.2l3.2 4.4L15.8 4H19l-5.2 6 5.7 10h-4.1l-3.8-5.3L8 20H5l5.1-6L5 4zm3.2 2 7.3 12h1.5L9.7 6H8.2z" fill="currentColor"/></svg></a></div><p>Facebook · Instagram · X</p></div></div><div class="footer-bottom"><div class="container"><span>{{ site.registration }}</span><span>© {% now 'Y' %} Bengalee Cultural Society (Ghaziabad). All Rights Reserved.</span></div></div></footer>
+<script>
+(function(){
+  history.scrollRestoration='manual';
+  function syncHeaderHeight(){
+    var h=document.querySelector('.site-header');
+    if(h) document.documentElement.style.setProperty('--site-header-height', h.offsetHeight+'px');
+  }
+  function resetTop(){
+    window.scrollTo({top:0,left:0,behavior:'auto'});
+    document.documentElement.scrollTop=0;
+    document.body.scrollTop=0;
+  }
+  syncHeaderHeight();
+  window.addEventListener('resize', syncHeaderHeight, {passive:true});
+  window.addEventListener('load', syncHeaderHeight, {once:true});
+  function shouldPreserveAnchor(){
+    return location.hash === '#bcs-archive';
+  }
+  window.addEventListener('pageshow', function(){
+    /* Every normal page starts at the top. Only the intentional Durga archive
+       anchor is allowed to preserve an in-page position. */
+    if(!shouldPreserveAnchor()){
+      resetTop();
+      setTimeout(resetTop, 0);
+      setTimeout(resetTop, 80);
+    }
+    syncHeaderHeight();
+  });
+  document.addEventListener('DOMContentLoaded', function(){
+    /* Always start a normal page at the top. Preserve only intentional archive anchors. */
+    if(!shouldPreserveAnchor()) {
+      requestAnimationFrame(resetTop);
+      requestAnimationFrame(function(){ requestAnimationFrame(resetTop); });
+      setTimeout(resetTop, 40);
+      setTimeout(resetTop, 120);
+    }
+    document.querySelectorAll('.main-nav a').forEach(function(a){
+      a.addEventListener('click', function(){
+        document.body.classList.remove('menu-open');
+        if(!this.href.includes('#bcs-archive')) {
+          try { sessionStorage.setItem('bcsForceTop','1'); } catch(e) {}
+        }
+      });
+    });
+    document.querySelectorAll('a[data-reset-scroll]').forEach(function(a){
+      a.addEventListener('click', function(){
+        try { sessionStorage.setItem('bcsForceTop','1'); } catch(e) {}
+      });
+    });
+    syncHeaderHeight();
+  });
+  window.addEventListener('beforeunload', function(){
+    try { sessionStorage.setItem('bcsForceTop','1'); } catch(e) {}
+  });
+})();
+</script></body></html>

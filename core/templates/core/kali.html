@@ -1,0 +1,76 @@
+{% extends 'core/base.html' %}{% load static bcs_i18n %}{% block content %}
+<section class="page-hero kali-hero"><div class="container"><span class="section-kicker light">KALI MANDIR</span><h1>{% if lang == 'bn' %}BCS-এর শ্রদ্ধার আধ্যাত্মিক কেন্দ্র{% elif lang == 'hi' %}BCS का प्रिय आध्यात्मिक केंद्र{% else %}A cherished spiritual centre of BCS{% endif %}</h1><p>{% if lang == 'bn' %}প্রতিদিনের পূজা, আরতি ও উৎসবের মাধ্যমে ভক্তি, সেবা ও ঐতিহ্য জীবন্ত থাকে।{% elif lang == 'hi' %}दैनिक पूजा, आरती, सेवा और उत्सवों के माध्यम से भक्ति, परंपरा और समुदाय जीवित रहते हैं।{% else %}Daily puja, aarti, service and festive observances keep a living devotional tradition at the heart of the BCS community.{% endif %}</p></div></section>
+<section class="content-section kali-content"><div class="container kali-layout">
+  <aside class="puja-timings-card">
+    <div class="timings-head"><span class="section-kicker">KALI MANDIR</span><h2>{% if lang == 'bn' %}পূজা ও আরতির সময়{% elif lang == 'hi' %}पूजा एवं आरती समय{% else %}Puja & Aarti Timings{% endif %}</h2></div>
+    <label class="season-select-label" for="season-select">{% if lang == 'bn' %}সময়সূচি নির্বাচন করুন{% elif lang == 'hi' %}समय-सारणी चुनें{% else %}Select season{% endif %}</label>
+    <select id="season-select" class="season-select" aria-label="Select puja timing season" onchange="showTiming(this.value)">
+      {% for timing in puja_timings %}<option value="timing-{{ timing.season }}">{{ timing.title }}</option>{% endfor %}
+    </select>
+    <div class="timing-panels">
+      {% for timing in puja_timings %}<div id="timing-{{ timing.season }}" class="timing-panel" data-season="{{ timing.season }}">{{ timing.html_content|safe }}</div>{% empty %}<div class="timing-empty">Puja & Aarti timings will be published by BCS Admin.</div>{% endfor %}
+    </div>
+    <section class="gita-sloka-card" aria-labelledby="gita-sloka-title">
+      <div class="gita-sloka-head"><span class="section-kicker">BHAGAVAD GITA</span><h3 id="gita-sloka-title">Shlokas for reflection</h3></div>
+      <div class="gita-sloka-slider">
+        <article class="gita-sloka-slide is-active">
+          <div class="gita-ref">Chapter 2 · Verse 47</div>
+          <p class="gita-sanskrit">कर्मण्येवाधिकारस्ते मा फलेषु कदाचन।<br>मा कर्मफलहेतुर्भूर्मा ते सङ्गोऽस्त्वकर्मणि॥</p>
+          <p class="gita-meaning">Focus on sincere action without becoming attached to its outcome; continue doing what is right with steadiness.</p>
+        </article>
+        <article class="gita-sloka-slide">
+          <div class="gita-ref">Chapter 4 · Verses 7–8</div>
+          <p class="gita-sanskrit">यदा यदा हि धर्मस्य ग्लानिर्भवति भारत।<br>अभ्युत्थानमधर्मस्य तदाऽऽत्मानं सृजाम्यहम्॥<br>परित्राणाय साधूनां विनाशाय च दुष्कृताम्।<br>धर्मसंस्थापनार्थाय सम्भवामि युगे युगे॥</p>
+          <p class="gita-meaning">When righteousness declines, the divine is remembered as a force for protection, renewal and the restoration of dharma.</p>
+        </article>
+        <article class="gita-sloka-slide">
+          <div class="gita-ref">Chapter 18 · Verse 66</div>
+          <p class="gita-sanskrit">सर्वधर्मान्परित्यज्य मामेकं शरणं व्रज।<br>अहं त्वां सर्वपापेभ्यो मोक्षयिष्यामि मा शुचः॥</p>
+          <p class="gita-meaning">Place your trust in the Divine wholeheartedly, surrendering fear and finding refuge in faith.</p>
+        </article>
+      </div>
+      <div class="gita-sloka-controls"><button type="button" class="gita-arrow" id="gita-prev" aria-label="Previous shloka">‹</button><span id="gita-counter">1 / 3</span><button type="button" class="gita-arrow" id="gita-next" aria-label="Next shloka">›</button></div>
+      <a class="gita-source" href="https://en.wikisource.org/wiki/Bhagavad-Gita_%28Besant_4th%29/Discourse_2" target="_blank" rel="noopener">Open-text sources: Wikisource · Gita Supersite ↗</a>
+    </section>
+  </aside>
+
+  <div class="kali-image-column"><img class="mandir-kali-image kali-main-image" src="{% static 'core/img/kali-mandir.jpg' %}" alt="Kali Maa at BCS Kali Mandir"><p class="image-caption">{% if lang == 'bn' %}ভক্তি, ঐতিহ্য ও সম্প্রদায়ের পবিত্র কেন্দ্র{% elif lang == 'hi' %}भक्ति, परंपरा और समुदाय का पवित्र केन्द्र{% else %}A sacred centre of devotion, heritage and community.{% endif %}</p></div>
+
+  <div class="kali-story-column">
+    <article class="mandir-panel"><h2>{% if lang == 'bn' %}দৈনিক আচার ও পূজা{% elif lang == 'hi' %}दैनिक अनुष्ठान और पूजा{% else %}Daily rituals{% endif %}</h2>
+      {% if lang == 'bn' %}<p>কালী মন্দিরে প্রতিদিনের উপাসনা, প্রদীপ প্রজ্বলন, মন্ত্রপাঠ, ভোগ ও আরতির মাধ্যমে একটি নিয়মিত ধর্মীয় পরিবেশ বজায় থাকে। পূর্ণিমা, অমাবস্যা ও বিশেষ তিথিতে আচার-অনুষ্ঠান আরও বিস্তৃত হতে পারে এবং BCS প্রশাসন ও মন্দিরের পক্ষ থেকে সময়সূচি প্রকাশ করা হয়।</p><p>ভক্তরা শান্তভাবে প্রার্থনা, দর্শন, আরতি ও প্রসাদ গ্রহণে অংশ নিতে পারেন। বিশেষ পূজা বা উৎসবের দিনগুলিতে সময় পরিবর্তিত হলে তা Festival & Events এবং Admin-এর মাধ্যমে জানানো হবে।</p>
+      {% elif lang == 'hi' %}<p>काली मंदिर में प्रतिदिन पूजा, दीप प्रज्वलन, मंत्र-पाठ, भोग और आरती के माध्यम से नियमित आध्यात्मिक वातावरण बना रहता है। पूर्णिमा, अमावस्या और विशेष तिथियों पर अनुष्ठान अधिक विस्तृत हो सकते हैं और समय-सारणी BCS प्रशासन तथा मंदिर की ओर से प्रकाशित की जाती है।</p><p>भक्त शांतिपूर्वक प्रार्थना, दर्शन, आरती और प्रसाद में भाग ले सकते हैं। विशेष अवसरों पर समय में परिवर्तन होने पर उसकी सूचना Festival & Events और Admin के माध्यम से दी जाएगी।</p>
+      {% else %}<p>The Kali Mandir sustains a regular rhythm of worship through daily puja, lamps, devotional recitation, offerings and aarti. On Purnima, Amavasya and other significant tithis, the programme may become more elaborate, with updated timings published by BCS and the Mandir.</p><p>Devotees are welcome to participate in prayer, darshan, aarti and prasad. When special observances require a change in timing, the update can be published through Festival & Events and maintained by the BCS Admin team.</p>{% endif %}
+    </article>
+    <article class="mandir-panel"><h2>{% if lang == 'bn' %}বিশ্বাস ও সম্প্রদায়{% elif lang == 'hi' %}आस्था और समुदाय{% else %}Faith & community{% endif %}</h2>
+      {% if lang == 'bn' %}<p>আমাদের কালী মন্দির শুধু উপাসনার স্থান নয়; এটি পরিবার, প্রবীণ, শিশু এবং নতুন প্রজন্মকে একত্রিত করার একটি স্নেহময় কেন্দ্র। ধর্মীয় আচার, সেবা, উৎসব এবং পারস্পরিক সহমর্মিতার মাধ্যমে একটি জীবন্ত সম্প্রদায়ের বন্ধন আরও দৃঢ় হয়।</p><p>মন্দিরের ঐতিহ্যকে সম্মান করে আমরা এমন একটি পরিবেশ গড়ে তুলতে চাই যেখানে ভক্তি, শৃঙ্খলা, সৌহার্দ্য ও সাংস্কৃতিক মূল্যবোধ প্রজন্ম থেকে প্রজন্মে পৌঁছে যায়।</p>
+      {% elif lang == 'hi' %}<p>हमारा काली मंदिर केवल पूजा का स्थान नहीं है; यह परिवारों, वरिष्ठों, बच्चों और नई पीढ़ी को जोड़ने वाला आत्मीय केन्द्र है। धार्मिक अनुष्ठान, सेवा, उत्सव और पारस्परिक सहयोग सामुदायिक बंधन को जीवंत बनाते हैं।</p><p>मंदिर की परंपरा का सम्मान करते हुए हमारा उद्देश्य ऐसा वातावरण बनाना है जहाँ आस्था, अनुशासन, सौहार्द और सांस्कृतिक मूल्यों की विरासत पीढ़ी दर पीढ़ी आगे बढ़े।</p>
+      {% else %}<p>Our Kali Mandir is more than a place of worship. It is a warm community space where families, elders, children and the next generation meet through devotion, service, festivals and shared traditions.</p><p>By honouring the Mandir’s heritage, BCS seeks to preserve an atmosphere of faith, discipline, fellowship and cultural continuity so that the values associated with this sacred space remain meaningful for generations to come.</p>{% endif %}
+    </article>
+  </div>
+</div></section>
+<script>
+(function(){
+  const select=document.getElementById('season-select');
+  const panels=[...document.querySelectorAll('.timing-panel')];
+  function showTiming(id){panels.forEach(p=>p.hidden=p.id!==id);}
+  window.showTiming=showTiming;
+  if(!panels.length) return;
+  const month=new Date().getMonth()+1;
+  const preferred=month>=4 && month<=10 ? 'timing-summer' : 'timing-winter';
+  const initial=document.getElementById(preferred) ? preferred : panels[0].id;
+  select.value=initial; showTiming(initial);
+})();
+</script>
+
+<script>
+(function(){
+  const slides=[...document.querySelectorAll('.gita-sloka-slide')];
+  if(!slides.length) return;
+  let index=0; const counter=document.getElementById('gita-counter');
+  const prev=document.getElementById('gita-prev'), next=document.getElementById('gita-next');
+  function render(){slides.forEach((s,i)=>s.classList.toggle('is-active',i===index));counter.textContent=(index+1)+' / '+slides.length;prev.disabled=index===0;next.disabled=index===slides.length-1;}
+  prev.addEventListener('click',()=>{if(index>0){index--;render();}}); next.addEventListener('click',()=>{if(index<slides.length-1){index++;render();}}); render();
+})();
+</script>
+{% endblock %}

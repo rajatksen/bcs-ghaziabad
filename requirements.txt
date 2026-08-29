@@ -1,0 +1,9 @@
+Django==6.1
+Pillow>=11.0
+pyswisseph>=2.10.03
+PyMuPDF>=1.26.0
+reportlab>=4.2
+whitenoise>=6.9
+dj-database-url>=3.0
+psycopg[binary]>=3.2
+gunicorn>=23.0
